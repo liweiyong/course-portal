@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>课程学习门户 · Python / Java / HarmonyOS</title>
+  <meta name="description" content="李维勇课程教学门户：Python 编程基础、Java 程序设计、HarmonyOS 移动应用开发，登录后进入课程。" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body id="top">
+  <!-- 图标精灵 -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/><circle cx="12" cy="16" r="1"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.8 12.2 20 3m-4 4 2.5 2.5M14 7l2.5 2.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><polyline points="9 12 11 14 15 10"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-admin" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <!-- 三门课程差异化图标 -->
+    <symbol id="i-python" viewBox="0 0 24 24"><path d="M12 3c-3.3 0-3 1.5-3 1.5v2h3v1H7.5S5 7.3 5 11s2.2 3.8 2.2 3.8H9v-2s-.1-2.2 2.1-2.2h3.1s2 0 2-2V6.2S16.8 3 12 3Z"/><path d="M12 21c3.3 0 3-1.5 3-1.5v-2h-3v-1h4.5s2.5.2 2.5-3.5-2.2-3.8-2.2-3.8H15v2s.1 2.2-2.1 2.2H9.8s-2 0-2 2v2.6S7.2 21 12 21Z"/><circle cx="10" cy="5.5" r=".7" fill="currentColor" stroke="none"/><circle cx="14" cy="18.5" r=".7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-java" viewBox="0 0 24 24"><path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9Z"/><path d="M16 10h2.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 5c0 1.2 1 1.3 1 2.5M12 4c0 1.2 1 1.3 1 2.5M16 5c0 1.2 1 1.3 1 2.5"/><path d="M4 21h14"/></symbol>
+    <symbol id="i-harmony" viewBox="0 0 24 24"><path d="M12 2 20 7v10l-8 5-8-5V7l8-5Z"/><path d="M12 6.5 16.5 9v6L12 17.5 7.5 15V9L12 6.5Z"/><path d="M12 6.5v11M7.5 9l9 6M16.5 9l-9 6"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark"><svg><use href="#i-layers"/></svg></span>
+        <span class="brand-text">课程学习门户<small>COURSE PORTAL · NJCIT</small></span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#courses" class="active">课程总览</a>
+        <a href="#howto">使用说明</a>
+        <a href="admin.html">管理员后台</a>
+      </nav>
+      <div class="nav-actions">
+        <span id="navUser" class="status-pill status-off" style="display:none"></span>
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="切换深浅色主题" title="切换主题">
+          <svg class="icon-sun"><use href="#i-sun"/></svg>
+          <svg class="icon-moon"><use href="#i-moon"/></svg>
+        </button>
+        <a class="btn btn-outline btn-sm" href="admin.html"><svg class="i-xs"><use href="#i-admin"/></svg>管理后台</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + 登录 -->
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="grid-lines"></div>
+      <div class="container hero-inner">
+        <div>
+          <span class="badge"><span class="badge-dot"></span>2026 课程学习入口 · 三门课程统一登录</span>
+          <h1>选择课程，<br /><span class="gradient-text">从这里开始学习</span></h1>
+          <p class="hero-lead">Python 编程基础、Java 程序设计、HarmonyOS 移动应用开发——统一的课程门户，登录后即可进入对应教学网站，继续你的学习进度、笔记与 AI 助学。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#courses">浏览三门课程 <svg class="i-sm"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-outline btn-lg" href="#loginCard">登录 / 进入</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><b>3<span>门</span></b><small>体系化课程</small></div>
+            <div class="hero-stat"><b>60<span>章</span></b><small>教材原文</small></div>
+            <div class="hero-stat"><b>482<span>节</span></b><small>教学子页</small></div>
+            <div class="hero-stat"><b>480<span>学时</span></b><small>教学内容</small></div>
+          </div>
+          <p class="hero-note"><svg><use href="#i-shield"/></svg>账号由管理员通过 Excel 模板统一导入，登录后方可进入课程站点</p>
+        </div>
+
+        <div class="login-card" id="loginCard">
+          <div class="login-head">
+            <div>
+              <h2 id="loginTitle">账号登录</h2>
+              <p id="loginSubtitle">请输入管理员发放的用户名与密码</p>
+            </div>
+            <span class="login-icon"><svg><use href="#i-key"/></svg></span>
+          </div>
+
+          <div class="alert alert-error" id="loginAlert" role="alert"></div>
+
+          <form class="login-form" id="loginForm" autocomplete="on">
+            <div class="field">
+              <label for="username">用户名</label>
+              <input id="username" name="username" type="text" autocomplete="username" placeholder="请输入用户名" required />
+            </div>
+            <div class="field">
+              <label for="password">密码</label>
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required />
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2);margin-bottom:18px;cursor:pointer">
+              <input type="checkbox" id="showPwd" style="width:auto;accent-color:var(--primary)" />显示密码
+            </label>
+            <button class="btn btn-primary btn-lg btn-block" type="submit" id="loginBtn">
+              <svg class="i-sm"><use href="#i-unlock"/></svg>登录并解锁课程
+            </button>
+            <p class="field-hint">首次使用？请联系课程管理员获取账号，或在<a href="admin.html" style="color:var(--primary);font-weight:650">管理员后台</a>批量导入。</p>
+          </form>
+
+          <div class="user-panel" id="userPanel">
+            <div class="user-avatar" id="userAvatar">学</div>
+            <div class="user-meta">
+              <div><span>姓名</span><b id="uName">—</b></div>
+              <div><span>用户名</span><b id="uUser">—</b></div>
+              <div><span>班级</span><b id="uClass">—</b></div>
+              <div><span>登录时间</span><b id="uTime">—</b></div>
+            </div>
+            <div class="user-actions">
+              <a class="btn btn-primary" href="#courses"><svg class="i-sm"><use href="#i-arrow"/></svg>选择课程</a>
+              <button class="btn btn-outline" type="button" id="logoutBtn"><svg class="i-sm"><use href="#i-logout"/></svg>退出登录</button>
+            </div>
+          </div>
+
+          <div class="login-card-foot">
+            <span>账号数据更新于 <span id="accUpdated">—</span></span>
+            <a href="admin.html">管理员入口 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三门课程 -->
+    <section class="section section-alt" id="courses">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">COURSES · 课程矩阵</span>
+          <h2>三门课程，循序渐进</h2>
+          <p>按 Python → Java → HarmonyOS 顺序排列，每门课程均包含完整教材原文、分节教学页、学习指南、附录速查、配套源码与 AI 加油站。</p>
+        </div>
+        <div class="course-grid" id="courseGrid"></div>
+        <div class="info-strip reveal">
+          <svg><use href="#i-shield"/></svg>
+          <div><b>访问说明：</b>本门户为课程统一入口，登录状态仅在本浏览器保存；进入各课程站后，学习进度、笔记与讨论等数据按课程分别保存在对应站点中，互不干扰。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 使用说明 -->
+    <section class="section" id="howto">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">HOW IT WORKS · 使用流程</span>
+          <h2>三步进入课程</h2>
+          <p>学生凭账号登录，管理员通过 Excel 模板批量维护账号，无需逐个创建。</p>
+        </div>
+        <div class="steps">
+          <article class="step-box reveal">
+            <div class="step-num">01</div>
+            <h3>管理员导入账号</h3>
+            <p>在管理后台下载 Excel 模板，填写用户名、密码、姓名、班级与角色，上传后一键提交到仓库。</p>
+          </article>
+          <article class="step-box reveal">
+            <div class="step-num">02</div>
+            <h3>学生登录门户</h3>
+            <p>使用管理员发放的用户名与密码登录，系统比对加密后的哈希值，登录态保存在本浏览器。</p>
+          </article>
+          <article class="step-box reveal">
+            <div class="step-num">03</div>
+            <h3>选择并进入课程</h3>
+            <p>课程卡片自动解锁，点击即可进入对应教学网站，继续章节学习、代码练习与 AI 助学。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top"><span class="brand-mark"><svg><use href="#i-layers"/></svg></span><span class="brand-text">课程学习门户<small>COURSE PORTAL · NJCIT</small></span></a>
+        <p>面向零基础学习者的任务驱动式课程统一入口。<br />Python · Java · HarmonyOS 三门课程一体导航。</p>
+      </div>
+      <div class="footer-col"><h4>课程</h4><a href="#courses">Python 编程基础</a><a href="#courses">Java 程序设计</a><a href="#courses">HarmonyOS 移动应用开发</a></div>
+      <div class="footer-col"><h4>使用</h4><a href="#loginCard">账号登录</a><a href="#howto">使用流程</a><a href="admin.html">管理员后台</a></div>
+      <div class="footer-col"><h4>联系</h4><a href="mailto:liwy@njcit.cn">liwy@njcit.cn</a><a href="#top">返回顶部</a></div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 课程学习门户 · <b>李维勇</b>（liwy@njcit.cn） 版权所有</span>
+      <span>Copyright © 2026 Li Weiyong (liwy@njcit.cn). All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="data/courses.js"></script>
+  <script src="data/accounts.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/portal.js"></script>
+</body>
+</html>

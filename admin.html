@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理员后台 · 课程学习门户</title>
+  <meta name="description" content="通过 Excel 模板批量导入学员账号，加密后提交到课程学习门户。" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><path d="M12 3v12"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><polyline points="9 12 11 14 15 10"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.8 12.2 20 3m-4 4 2.5 2.5M14 7l2.5 2.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><svg><use href="#i-layers"/></svg></span>
+        <span class="brand-text">课程学习门户<small>ADMIN CONSOLE · 账号管理</small></span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="index.html">返回门户首页</a>
+        <a href="#connect">1. 连接仓库</a>
+        <a href="#import">2. Excel 导入</a>
+        <a href="#accounts">3. 账号列表</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="切换深浅色主题" title="切换主题">
+          <svg class="icon-sun"><use href="#i-sun"/></svg>
+          <svg class="icon-moon"><use href="#i-moon"/></svg>
+        </button>
+        <a class="btn btn-outline btn-sm" href="index.html"><svg class="i-xs"><use href="#i-back"/></svg>返回首页</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="admin-hero">
+    <div class="container">
+      <span class="badge"><span class="badge-dot"></span>管理员后台 · Excel 批量导入</span>
+      <h1>学员账号管理</h1>
+      <p>下载 Excel 模板填写学员信息，上传后自动生成加盐 SHA-256 哈希并提交到课程门户仓库，学生即可登录。</p>
+    </div>
+  </section>
+
+  <main class="admin-main">
+    <div class="container">
+      <div class="alert alert-info show" style="margin-bottom:24px">
+        <b>安全说明：</b>本后台通过 <b>GitHub 个人访问令牌（PAT）</b>鉴权，令牌仅保存在你当前浏览器，不会写入仓库或发送给第三方；学员密码只以加盐 SHA-256 哈希形式存储。本门户为静态站点的前端校验，适合教学访问控制，不等同于服务端会话鉴权。
+      </div>
+
+      <!-- 步骤 1 -->
+      <section class="panel" id="connect">
+        <div class="panel-head">
+          <div>
+            <h2><span class="step-pill">1</span>连接 GitHub 仓库</h2>
+            <p>用于读取和更新门户的加密账号表 <code>data/accounts.js</code></p>
+          </div>
+          <span class="status-pill status-off" id="ghStatus">未连接</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="ghOwner">仓库所有者（Owner）</label>
+            <input id="ghOwner" type="text" value="liweiyong" placeholder="liweiyong" />
+          </div>
+          <div class="field">
+            <label for="ghRepo">仓库名（Repository）</label>
+            <input id="ghRepo" type="text" value="course-portal" placeholder="course-portal" />
+          </div>
+          <div class="field">
+            <label for="ghBranch">分支（Branch）</label>
+            <input id="ghBranch" type="text" value="main" placeholder="main" />
+          </div>
+          <div class="field">
+            <label for="ghToken">个人访问令牌（PAT）</label>
+            <input id="ghToken" type="password" autocomplete="off" placeholder="ghp_... 或 github_pat_..." />
+            <p class="field-hint">需具备该仓库 Contents 读写权限；仅存于本机浏览器。也可留空，改为下载账号文件后手动提交。</p>
+          </div>
+        </div>
+        <div class="form-row" style="margin-top:6px">
+          <button class="btn btn-primary" type="button" id="connectBtn"><svg class="i-sm"><use href="#i-key"/></svg>保存并连接</button>
+          <button class="btn btn-outline" type="button" id="reloadBtn">从仓库重新读取</button>
+          <span id="connectInfo" style="font-size:13px;color:var(--text-3)"></span>
+        </div>
+        <div class="alert" id="connectAlert" role="alert"></div>
+      </section>
+
+      <!-- 步骤 2 -->
+      <section class="panel" id="import">
+        <div class="panel-head">
+          <div>
+            <h2><span class="step-pill">2</span>上传 Excel 导入账号</h2>
+            <p>支持 .xlsx 与 .csv（UTF-8），首行须与模板列名一致</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="assets/template/学员账号导入模板.xlsx" download="学员账号导入模板.xlsx">
+            <svg class="i-sm"><use href="#i-download"/></svg>下载 Excel 模板
+          </a>
+        </div>
+        <div class="alert" id="importAlert" role="alert"></div>
+
+        <label class="dropzone" id="dropzone" for="fileInput">
+          <input id="fileInput" type="file" accept=".xlsx,.csv,.txt" />
+          <svg><use href="#i-upload"/></svg>
+          <b id="fileLabel">点击选择 Excel 文件，或将文件拖放到此处</b>
+          <small>模板列：用户名*、密码*、姓名、班级、角色（admin / student）、备注；示例行会自动跳过</small>
+        </label>
+
+        <div class="form-row" style="margin-top:18px">
+          <div class="field" style="margin:0;min-width:210px">
+            <label for="importMode">导入模式</label>
+            <select id="importMode">
+              <option value="merge">增量合并（同名账号更新，其余保留）</option>
+              <option value="replace">全量替换（清空现有账号后写入）</option>
+            </select>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2);margin-top:20px;cursor:pointer">
+            <input type="checkbox" id="skipInvalid" style="width:auto;accent-color:var(--primary)" />忽略错误行，仅导入有效行
+          </label>
+        </div>
+
+        <div id="previewWrap" style="display:none;margin-top:18px">
+          <div class="kpi-mini" id="previewStats"></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>行号</th><th>用户名</th><th>密码</th><th>姓名</th><th>班级</th><th>角色</th><th>校验结果</th></tr></thead>
+              <tbody id="previewBody"></tbody>
+            </table>
+          </div>
+          <div class="form-row" style="margin-top:18px">
+            <button class="btn btn-primary" type="button" id="commitBtn"><svg class="i-sm"><use href="#i-check"/></svg>提交账号表到 GitHub</button>
+            <button class="btn btn-outline" type="button" id="downloadBtn"><svg class="i-sm"><use href="#i-download"/></svg>下载账号文件（手动提交）</button>
+            <span style="font-size:12.5px;color:var(--text-3)">提交后约 1 分钟在所有访问者的浏览器生效</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 步骤 3 -->
+      <section class="panel" id="accounts">
+        <div class="panel-head">
+          <div>
+            <h2><span class="step-pill">3</span>当前账号表</h2>
+            <p id="accountMeta">尚未加载</p>
+          </div>
+          <div class="toolbar">
+            <input type="search" id="searchInput" placeholder="搜索用户名 / 姓名 / 班级" aria-label="搜索账号" />
+            <button class="btn btn-outline btn-sm" type="button" id="exportCsvBtn"><svg class="i-xs"><use href="#i-download"/></svg>导出 CSV</button>
+            <button class="btn btn-primary btn-sm" type="button" id="commitCurrentBtn" style="display:none">提交当前变更</button>
+          </div>
+        </div>
+        <div class="alert" id="accountAlert" role="alert"></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>用户名</th><th>姓名</th><th>班级</th><th>角色</th><th>更新时间</th><th>操作</th></tr></thead>
+            <tbody id="accountBody"><tr><td colspan="6" class="empty-state">正在加载账号表…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© 2026 课程学习门户 · <b>李维勇</b>（liwy@njcit.cn） 版权所有</span>
+      <a href="index.html">返回门户首页</a>
+    </div>
+  </footer>
+
+  <script src="data/accounts.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/xlsx.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
