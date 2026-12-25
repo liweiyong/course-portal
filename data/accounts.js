@@ -2,7 +2,7 @@
 window.PORTAL_ACCOUNTS = {
   "version": 1,
   "appSalt": "9ca5cea7f75a1498ff405f1eba1a3c6e",
-  "updatedAt": "2026-12-25T07:03:04.665Z",
+  "updatedAt": "2026-12-25T07:06:44.027Z",
   "accounts": [
     {
       "u": "student",
@@ -15,12 +15,21 @@ window.PORTAL_ACCOUNTS = {
     },
     {
       "u": "liwy",
-      "s": "134cc27647535e4ecae5e2cc928c89f3",
-      "h": "95eeacb5bd1d98c0f6ef51610acc9444e65b350bdec4561e624fc7512e2391da",
+      "s": "53a40c38de9a6354c3ee30147954da1d",
+      "h": "14ae1991f2f6094ab9fde1a2e42ee70e1c085ce3edd4363227a82adfc30b66fb",
       "n": "李维勇",
       "c": "2026云计算",
       "r": "admin",
-      "t": "2026-12-25T07:03:04.665Z"
+      "t": "2026-12-25T07:06:44.027Z"
+    },
+    {
+      "u": "test",
+      "s": "8374f6de51c9e0cca0414dad9e337f02",
+      "h": "5a6f8b6bfebb76d4fe166c5913be9e2007cdce63b3f02248aa7ad79e168db645",
+      "n": "测试",
+      "c": "2027云计算",
+      "r": "student",
+      "t": "2026-12-25T07:06:44.027Z"
     }
   ]
 };
