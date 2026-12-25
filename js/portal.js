@@ -101,10 +101,17 @@
     }
   }
 
-  form.addEventListener("submit", function (e) {
+  form.addEventListener("submit", async function (e) {
     e.preventDefault();
     hideAlert();
-    var res = C.verify($("#username").value, $("#password").value);
+    var u = $("#username").value, p = $("#password").value;
+    var res = C.verify(u, p);
+    if (!res.ok) {
+      /* 首次失败时绕过 CDN 缓存重新拉取最新账号表再校验一次 */
+      await C.refreshAccounts();
+      $("#accUpdated").textContent = C.fmtTime(C.getAccountTable().updatedAt);
+      res = C.verify(u, p);
+    }
     if (!res.ok) {
       showAlert(res.message, "error");
       $("#password").focus();
@@ -135,8 +142,10 @@
     header.classList.toggle("scrolled", window.scrollY > 10);
   }, { passive: true });
 
-  var table = C.getAccountTable();
-  $("#accUpdated").textContent = C.fmtTime(table.updatedAt);
+  $("#accUpdated").textContent = C.fmtTime(C.getAccountTable().updatedAt);
+  C.refreshAccounts().then(function () {
+    $("#accUpdated").textContent = C.fmtTime(C.getAccountTable().updatedAt);
+  });
 
   renderCourses();
   refreshAuth();

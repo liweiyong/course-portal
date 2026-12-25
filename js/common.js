@@ -98,6 +98,23 @@
     return global.PORTAL_ACCOUNTS || { version: 1, appSalt: "", updatedAt: "", accounts: [] };
   }
 
+  /* GitHub Pages 对静态文件有 10 分钟缓存，登录前主动拉取最新账号表 */
+  function refreshAccounts() {
+    return new Promise(function (resolve) {
+      if (!/^https?:/.test(global.location.protocol)) return resolve(false);
+      fetch("data/accounts.js?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.text() : null; })
+        .then(function (text) {
+          if (!text) return resolve(false);
+          var m = /window\.PORTAL_ACCOUNTS\s*=\s*([\s\S]*?);\s*$/.exec(text.trim());
+          if (!m) return resolve(false);
+          global.PORTAL_ACCOUNTS = JSON.parse(m[1]);
+          resolve(true);
+        })
+        .catch(function () { resolve(false); });
+    });
+  }
+
   function verify(username, password) {
     var table = getAccountTable();
     var u = String(username || "").trim();
@@ -177,6 +194,7 @@
     randomHex: randomHex,
     hashCredential: hashCredential,
     getAccountTable: getAccountTable,
+    refreshAccounts: refreshAccounts,
     verify: verify,
     getSession: getSession,
     setSession: setSession,
