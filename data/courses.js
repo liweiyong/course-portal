@@ -1,4 +1,4 @@
-/* 课程门户元数据：顺序固定为 Python → Java → HarmonyOS */
+/* 课程门户元数据：顺序固定为 Python → Java → HarmonyOS → Kotlin */
 window.PORTAL_COURSES = [
   {
     id: "python",
@@ -53,5 +53,23 @@ window.PORTAL_COURSES = [
       { num: "152", label: "任务" }
     ],
     tags: ["ArkTS", "DevEco Studio", "官方指南", "1+X 对接"]
+  },
+  {
+    id: "kotlin",
+    order: "04",
+    title: "Kotlin 编程基础",
+    subtitle: "现代语言 · 面向对象基础",
+    tag: "语言进阶",
+    url: "https://liweiyong.github.io/kotlin-course-web/index.html",
+    tone: "tone-kotlin",
+    icon: "kotlin",
+    desc: "Kotlin 2.5.0 + K2 + JDK 17，从基础语法、函数、面向对象到空安全、泛型与协程入门，配套 59 个实训任务与 AI 助学。",
+    stats: [
+      { num: "10", label: "章节" },
+      { num: "80", label: "子节" },
+      { num: "96", label: "学时" },
+      { num: "59", label: "任务" }
+    ],
+    tags: ["Kotlin 2.5.0", "K2", "JDK 17", "59 个任务"]
   }
 ];

@@ -120,7 +120,7 @@
     C.setSession(res.user);
     $("#password").value = "";
     refreshAuth();
-    showAlert("登录成功，三门课程已解锁。", "success");
+    showAlert("登录成功，四门课程已解锁。", "success");
   });
 
   $("#showPwd").addEventListener("change", function () {
