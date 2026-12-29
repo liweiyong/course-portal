@@ -1,4 +1,4 @@
-/* 课程门户元数据：顺序固定为 Python → Java → HarmonyOS → Kotlin → C */
+/* 课程门户元数据：顺序固定为 Python → Java → HarmonyOS → Kotlin → C → 数据库技术基础 */
 window.PORTAL_COURSES = [
   {
     id: "python",
@@ -89,5 +89,23 @@ window.PORTAL_COURSES = [
       { num: "26", label: "任务" }
     ],
     tags: ["C11", "GCC", "零动画", "8 段式"]
+  },
+  {
+    id: "database",
+    order: "06",
+    title: "数据库技术基础",
+    subtitle: "MySQL 8.0 · 数据建模与 SQL 实战",
+    tag: "数据必修",
+    url: "https://liweiyong.github.io/database-course-web/index.html",
+    tone: "tone-database",
+    icon: "database",
+    desc: "MySQL 8.0 + Navicat Premium 17，从 E-R 建模、关系规范化到建库建表、查询优化、事务权限与备份恢复，以 dbstudent 学生成绩管理数据库贯穿全程。",
+    stats: [
+      { num: "20", label: "章节" },
+      { num: "160", label: "子节" },
+      { num: "96", label: "学时" },
+      { num: "60", label: "任务" }
+    ],
+    tags: ["MySQL 8.0", "Navicat 17", "dbstudent", "AI 加油站"]
   }
 ];
