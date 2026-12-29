@@ -3,7 +3,7 @@
    设计令牌 / 基础组件 / 首页 / 登录 / 课程卡 / 管理后台 / 响应式
    ============================================================ */
 
-/* ---------- 1. 设计令牌（与三门课程站一致） ---------- */
+/* ---------- 1. 设计令牌（与五门课程站一致） ---------- */
 :root {
   --primary: #2563eb;
   --primary-dark: #1d4ed8;
@@ -252,6 +252,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .tone-java::before { background: linear-gradient(90deg, #ea580c, #f59e0b); }
 .tone-harmony::before { background: linear-gradient(90deg, #7c3aed, #ec4899); }
 .tone-kotlin::before { background: linear-gradient(90deg, #0f766e, #22c55e); }
+.tone-c::before { background: linear-gradient(90deg, #1e3a8a, #475569); }
 
 .course-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
 .course-icon { width: 54px; height: 54px; border-radius: 15px; display: grid; place-items: center; }
@@ -260,10 +261,12 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .tone-java .course-icon { background: #ffedd5; color: #ea580c; }
 .tone-harmony .course-icon { background: #ede9fe; color: #7c3aed; }
 .tone-kotlin .course-icon { background: #ccfbf1; color: #0f766e; }
+.tone-c .course-icon { background: #e0e7ff; color: #3730a3; }
 [data-theme="dark"] .tone-python .course-icon { background: #172a4a; color: #60a5fa; }
 [data-theme="dark"] .tone-java .course-icon { background: #3b2415; color: #fb923c; }
 [data-theme="dark"] .tone-harmony .course-icon { background: #2a1d4a; color: #a78bfa; }
 [data-theme="dark"] .tone-kotlin .course-icon { background: #123b36; color: #5eead4; }
+[data-theme="dark"] .tone-c .course-icon { background: #1e2554; color: #a5b4fc; }
 .course-order { font-size: 12px; font-weight: 750; letter-spacing: .12em; color: var(--text-3); }
 .course-tag {
   display: inline-block; padding: 4px 10px; border-radius: 100px; font-size: 11.5px; font-weight: 700;

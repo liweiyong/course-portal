@@ -1,4 +1,4 @@
-/* 课程门户元数据：顺序固定为 Python → Java → HarmonyOS → Kotlin */
+/* 课程门户元数据：顺序固定为 Python → Java → HarmonyOS → Kotlin → C */
 window.PORTAL_COURSES = [
   {
     id: "python",
@@ -71,5 +71,23 @@ window.PORTAL_COURSES = [
       { num: "59", label: "任务" }
     ],
     tags: ["Kotlin 2.5.0", "K2", "JDK 17", "59 个任务"]
+  },
+  {
+    id: "c",
+    order: "05",
+    title: "C 程序设计",
+    subtitle: "底层思维 · 结构化程序设计",
+    tag: "基础必修",
+    url: "https://liweiyong.github.io/c-course-web/index.html",
+    tone: "tone-c",
+    icon: "c",
+    desc: "C11 + GCC，从数据类型、流程控制、数组与字符串到函数、指针、结构体与文件持久化，以「青蓝社团成绩与活动管理平台」贯穿全程。",
+    stats: [
+      { num: "12", label: "章节" },
+      { num: "37", label: "子节" },
+      { num: "72", label: "学时" },
+      { num: "26", label: "任务" }
+    ],
+    tags: ["C11", "GCC", "零动画", "8 段式"]
   }
 ];
